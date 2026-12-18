@@ -22,6 +22,7 @@ model user {
   id        Int                @id @default(autoincrement())
   email     String             @unique
   name      String?
+  password String
   orders     order[]
   created_at DateTime           @default(now())
   updated_at DateTime @default(now()) @onUpdate(now())

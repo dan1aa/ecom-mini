@@ -9,5 +9,9 @@
     "build:shared": "npm run build -w @ecom/shared",
     "dev:api": "npm run start:dev -w api",
     "dev:web": "npm run dev -w web"
+  },
+  "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1"
   }
 }

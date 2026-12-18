@@ -660,6 +660,13 @@
                   "kind": "scalar"
                 }
               },
+              "password": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "updated_at": {
                 "nullable": false,
                 "type": {
@@ -701,6 +708,9 @@
                 },
                 "name": {
                   "column": "name"
+                },
+                "password": {
+                  "column": "password"
                 },
                 "updated_at": {
                   "column": "updated_at"
@@ -1241,6 +1251,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "password": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "updated_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1294,7 +1309,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ec37b57b50b07f95c763e979a3fcd22fb3dceee2b51ff5a02213a5a6f00e2f69"
+    "storageHash": "38a0e1235e1066bfbc80950955ef10f38899e2ef20f53edd16f56dec4a4dc9e9"
   },
   "execution": {
     "executionHash": "4b5df714a65b21dbd31354cba1f932e30b2b6aee614bc70ed0499bec5b1f918a",

@@ -3,7 +3,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { validateEnv } from './config/env.validation.js';
 import appConfig from './config/app.config.js';
-import { APP_PIPE } from '@nestjs/core';
+import { APP_FILTER, APP_PIPE } from '@nestjs/core';
+import { AllExceptionsFilter } from './filters/all-exceptions.filter.js';
 
 
 @Module({
@@ -29,6 +30,10 @@ import { APP_PIPE } from '@nestjs/core';
           },
         }),
     },
+    {
+      provide: APP_FILTER,
+      useClass: AllExceptionsFilter
+    }
   ],
 })
 export class AppModule {}

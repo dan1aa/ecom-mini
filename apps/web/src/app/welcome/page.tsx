@@ -1,7 +1,7 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
-import Button from '../../components/ui/Button'
+import { useState } from 'react'
+import Button from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { loginRequest, registerRequest } from '../features/auth/api'
 import { useRouter } from 'next/navigation'

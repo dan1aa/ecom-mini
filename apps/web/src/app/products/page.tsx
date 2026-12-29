@@ -1,6 +1,9 @@
+import Button from "@/components/ui/Button";
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { logoutRequest } from "../features/auth/api";
+import LogoutButton from "./LogoutButton";
 
 async function Component() {
 
@@ -11,7 +14,11 @@ async function Component() {
     redirect('/welcome?next=/products')
   }
 
-  return <h1>Products</h1>
+  return (
+    <div>
+      <LogoutButton></LogoutButton>
+    </div>
+  )
 
 }
 

@@ -1,7 +1,8 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { AuthResponse, LoginDto, RegisterDto } from '@ecom/shared';
 import { Public } from '../decorators/public.decorator.js';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -20,5 +21,18 @@ export class AuthController {
   @HttpCode(200)
   async login(@Body() dto: LoginDto): Promise<AuthResponse> {
     return await this.authService.login(dto)
+  }
+
+  @Post('logout')
+  @HttpCode(200)
+  async logout(@Res({passthrough: true}) res: Response) {
+    res.cookie('ecom_token', '', {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: true,
+        path: '/',
+        maxAge: 0,
+      });
+      return { ok: true };
   }
 }

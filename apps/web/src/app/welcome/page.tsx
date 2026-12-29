@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import Button from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { loginRequest, registerRequest } from '../features/auth/api'
@@ -28,7 +28,7 @@ export default function Welcome() {
     setRepeatPassword('')
   }
 
-  async function handleLogin(e: unknown) {
+  async function handleLogin(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (isSubmitting) return;
 
@@ -48,7 +48,7 @@ export default function Welcome() {
   }
   }
 
-  async function handleRegister(e: unknown) {
+  async function handleRegister(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (isSubmitting) return;
 
